@@ -1,0 +1,45 @@
+# n8n Automation Workflows
+
+A small collection of ready-to-import [n8n](https://n8n.io) workflow
+templates covering three patterns that come up again and again in business
+automation: collecting feed items into a spreadsheet, turning webhooks
+into chat alerts, and emailing scheduled API reports.
+
+## How to import a workflow
+
+1. Open your n8n instance.
+2. Create a new workflow, click the **⋯** menu in the top right and choose
+   **Import from File…** (or simply copy the JSON and paste it onto the
+   canvas with Ctrl/Cmd+V).
+3. Pick a file from the `workflows/` folder.
+4. Connect your own credentials where a node asks for them (Google Sheets,
+   Slack, Gmail) and replace placeholder values — feed URLs, spreadsheet,
+   channel names, recipient email, API endpoints.
+5. Save and activate.
+
+> Credential fields in these exports are intentionally left empty: n8n
+> never includes real secrets in an export, and you should always connect
+> your own accounts after importing.
+
+## Workflow catalogue
+
+| Workflow | Pattern | Docs |
+| --- | --- | --- |
+| `workflows/rss-to-google-sheets.json` | Poll an RSS feed and append each item as a row in Google Sheets. | [docs/rss-to-google-sheets.md](docs/rss-to-google-sheets.md) |
+| `workflows/webhook-to-slack-alert.json` | POST webhook → IF on severity → Slack alert (`#alerts`) or notice (`#general`). | [docs/webhook-to-slack-alert.md](docs/webhook-to-slack-alert.md) |
+| `workflows/daily-api-report-email.json` | Daily schedule → HTTP Request to an API → Gmail summary email. | [docs/daily-api-report-email.md](docs/daily-api-report-email.md) |
+
+Each docs page explains the nodes, the setup steps and the most useful
+ways to customise the workflow.
+
+## Notes
+
+- Built and tested as structural n8n exports (nodes + connections);
+  node type versions track current n8n releases.
+- Example endpoints use public test services (Hacker News RSS,
+  JSONPlaceholder) so you can run each workflow immediately after
+  connecting credentials, then swap in your real sources.
+
+## License
+
+MIT — see [LICENSE](LICENSE).

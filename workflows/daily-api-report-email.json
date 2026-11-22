@@ -1,0 +1,92 @@
+{
+  "connections": {
+    "Every Day 9am": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Fetch API Data",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Fetch API Data": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Send Report Email",
+            "type": "main"
+          }
+        ]
+      ]
+    }
+  },
+  "meta": {
+    "templateCredsSetupCompleted": false
+  },
+  "name": "Daily API Report Email",
+  "nodes": [
+    {
+      "id": "5fab5e80-3c51-8d60-1a2b-9b2c6e5f4d75",
+      "name": "Every Day 9am",
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "daysInterval": 1,
+              "field": "days",
+              "triggerAtHour": 9,
+              "triggerAtMinute": 0
+            }
+          ]
+        }
+      },
+      "position": [
+        240,
+        300
+      ],
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2
+    },
+    {
+      "id": "60bc6f91-4d62-9e71-2b3c-0c3d7f6a5e86",
+      "name": "Fetch API Data",
+      "parameters": {
+        "options": {
+          "timeout": 30000
+        },
+        "url": "https://jsonplaceholder.typicode.com/todos"
+      },
+      "position": [
+        480,
+        300
+      ],
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2
+    },
+    {
+      "id": "71cd70a2-5e73-0f82-3c4d-1d4e8a7b6f97",
+      "name": "Send Report Email",
+      "parameters": {
+        "sendTo": "you@example.com",
+        "emailType": "text",
+        "message": "=The API returned {{ $input.all().length }} items today.\n\nFirst item: {{ JSON.stringify($input.first().json, null, 2) }}\n\nReplace the HTTP Request URL with your own API and adjust this text to summarise the fields you care about.",
+        "options": {},
+        "subject": "=Daily API report - {{ $now.format('yyyy-MM-dd') }}"
+      },
+      "position": [
+        720,
+        300
+      ],
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1
+    }
+  ],
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "staticData": null
+}
