@@ -1,9 +1,10 @@
 # n8n Automation Workflows
 
 A small collection of ready-to-import [n8n](https://n8n.io) workflow
-templates covering three patterns that come up again and again in business
+templates covering four patterns that come up again and again in business
 automation: collecting feed items into a spreadsheet, turning webhooks
-into chat alerts, and emailing scheduled API reports.
+into chat alerts, emailing scheduled API reports, and saving form
+submissions to a spreadsheet with a chat notification.
 
 ## How to import a workflow
 
@@ -28,6 +29,7 @@ into chat alerts, and emailing scheduled API reports.
 | `workflows/rss-to-google-sheets.json` | Poll an RSS feed and append each item as a row in Google Sheets. | [docs/rss-to-google-sheets.md](docs/rss-to-google-sheets.md) |
 | `workflows/webhook-to-slack-alert.json` | POST webhook → IF on severity → Slack alert (`#alerts`) or notice (`#general`). | [docs/webhook-to-slack-alert.md](docs/webhook-to-slack-alert.md) |
 | `workflows/daily-api-report-email.json` | Daily schedule → HTTP Request to an API → Gmail summary email. | [docs/daily-api-report-email.md](docs/daily-api-report-email.md) |
+| `workflows/form-submission-to-sheets-and-slack.json` | Form webhook → append a row to Google Sheets → Slack notification. | [docs/form-submission-to-sheets-and-slack.md](docs/form-submission-to-sheets-and-slack.md) |
 
 Each docs page explains the nodes, the setup steps and the most useful
 ways to customise the workflow.
