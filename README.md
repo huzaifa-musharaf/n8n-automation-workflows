@@ -1,10 +1,11 @@
 # n8n Automation Workflows
 
 A small collection of ready-to-import [n8n](https://n8n.io) workflow
-templates covering four patterns that come up again and again in business
+templates covering five patterns that come up again and again in business
 automation: collecting feed items into a spreadsheet, turning webhooks
-into chat alerts, emailing scheduled API reports, and saving form
-submissions to a spreadsheet with a chat notification.
+into chat alerts, emailing scheduled API reports, saving form
+submissions to a spreadsheet with a chat notification, and posting
+GitHub issue alerts to Discord.
 
 ## How to import a workflow
 
@@ -14,7 +15,7 @@ submissions to a spreadsheet with a chat notification.
    canvas with Ctrl/Cmd+V).
 3. Pick a file from the `workflows/` folder.
 4. Connect your own credentials where a node asks for them (Google Sheets,
-   Slack, Gmail) and replace placeholder values — feed URLs, spreadsheet,
+   Slack, Gmail, Discord) and replace placeholder values — feed URLs, spreadsheet,
    channel names, recipient email, API endpoints.
 5. Save and activate.
 
@@ -30,6 +31,7 @@ submissions to a spreadsheet with a chat notification.
 | `workflows/webhook-to-slack-alert.json` | POST webhook → IF on severity → Slack alert (`#alerts`) or notice (`#general`). | [docs/webhook-to-slack-alert.md](docs/webhook-to-slack-alert.md) |
 | `workflows/daily-api-report-email.json` | Daily schedule → HTTP Request to an API → Gmail summary email. | [docs/daily-api-report-email.md](docs/daily-api-report-email.md) |
 | `workflows/form-submission-to-sheets-and-slack.json` | Form webhook → append a row to Google Sheets → Slack notification. | [docs/form-submission-to-sheets-and-slack.md](docs/form-submission-to-sheets-and-slack.md) |
+| `workflows/github-issue-to-discord.json` | GitHub issue webhook → format message → Discord notification. | [docs/github-issue-to-discord.md](docs/github-issue-to-discord.md) |
 
 Each docs page explains the nodes, the setup steps and the most useful
 ways to customise the workflow.
