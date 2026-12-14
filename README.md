@@ -1,11 +1,13 @@
 # n8n Automation Workflows
 
 A small collection of ready-to-import [n8n](https://n8n.io) workflow
-templates covering five patterns that come up again and again in business
+templates covering eight patterns that come up again and again in business
 automation: collecting feed items into a spreadsheet, turning webhooks
 into chat alerts, emailing scheduled API reports, saving form
-submissions to a spreadsheet with a chat notification, and posting
-GitHub issue alerts to Discord.
+submissions to a spreadsheet with a chat notification, posting
+GitHub issue alerts to Discord, posting GitHub push alerts to Slack,
+posting a daily weather report to Slack, and posting Calendly bookings
+to Slack.
 
 ## How to import a workflow
 
@@ -32,6 +34,9 @@ GitHub issue alerts to Discord.
 | `workflows/daily-api-report-email.json` | Daily schedule → HTTP Request to an API → Gmail summary email. | [docs/daily-api-report-email.md](docs/daily-api-report-email.md) |
 | `workflows/form-submission-to-sheets-and-slack.json` | Form webhook → append a row to Google Sheets → Slack notification. | [docs/form-submission-to-sheets-and-slack.md](docs/form-submission-to-sheets-and-slack.md) |
 | `workflows/github-issue-to-discord.json` | GitHub issue webhook → format message → Discord notification. | [docs/github-issue-to-discord.md](docs/github-issue-to-discord.md) |
+| `workflows/github-push-to-slack.json` | GitHub push webhook → only main branch → format message → Slack notification. | [docs/github-push-to-slack.md](docs/github-push-to-slack.md) |
+| `workflows/daily-weather-to-slack.json` | Daily schedule → Open-Meteo forecast → format message → Slack notification. | [docs/daily-weather-to-slack.md](docs/daily-weather-to-slack.md) |
+| `workflows/calendly-booking-to-slack.json` | Calendly booking webhook → format message → Slack notification. | [docs/calendly-booking-to-slack.md](docs/calendly-booking-to-slack.md) |
 
 Each docs page explains the nodes, the setup steps and the most useful
 ways to customise the workflow.
