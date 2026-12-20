@@ -1,0 +1,145 @@
+{
+  "name": "Website Uptime Check to Slack",
+  "nodes": [
+    {
+      "id": "398bed58-b8fb-4e5c-bdf7-0c6f21a24bd3",
+      "name": "Every 15 Minutes",
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "minutes",
+              "minutesInterval": 15
+            }
+          ]
+        }
+      },
+      "position": [
+        240,
+        300
+      ],
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2
+    },
+    {
+      "id": "77266c93-d274-4a07-9f2b-f46daee31a9f",
+      "name": "Check Website",
+      "parameters": {
+        "url": "https://example.com",
+        "options": {
+          "timeout": 30000,
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "responseFormat": "text"
+            }
+          }
+        }
+      },
+      "position": [
+        480,
+        300
+      ],
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "onError": "continueRegularOutput"
+    },
+    {
+      "id": "4ca4958f-8082-4d4f-87e8-c68060696b09",
+      "name": "Is the site down?",
+      "parameters": {
+        "conditions": {
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "status-check",
+              "leftValue": "={{ $json.statusCode }}",
+              "operator": {
+                "operation": "notEquals",
+                "type": "number"
+              },
+              "rightValue": 200
+            }
+          ],
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          }
+        },
+        "options": {}
+      },
+      "position": [
+        720,
+        300
+      ],
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2
+    },
+    {
+      "id": "d3b99319-f22b-404e-99af-d31974c3133d",
+      "name": "Send Slack Alert",
+      "parameters": {
+        "channelId": {
+          "__rl": true,
+          "mode": "name",
+          "value": "#alerts"
+        },
+        "otherOptions": {},
+        "select": "channel",
+        "text": "=ALERT: website check did not return 200 (status: {{ $json.statusCode }}). Check the site, then the n8n execution log for details."
+      },
+      "position": [
+        960,
+        220
+      ],
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.2
+    }
+  ],
+  "connections": {
+    "Every 15 Minutes": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Check Website",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Check Website": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Is the site down?",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Is the site down?": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Send Slack Alert",
+            "type": "main"
+          }
+        ],
+        []
+      ]
+    }
+  },
+  "meta": {
+    "templateCredsSetupCompleted": false
+  },
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "staticData": null
+}

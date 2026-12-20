@@ -1,13 +1,13 @@
 # n8n Automation Workflows
 
 A small collection of ready-to-import [n8n](https://n8n.io) workflow
-templates covering eight patterns that come up again and again in business
+templates covering nine patterns that come up again and again in business
 automation: collecting feed items into a spreadsheet, turning webhooks
 into chat alerts, emailing scheduled API reports, saving form
 submissions to a spreadsheet with a chat notification, posting
 GitHub issue alerts to Discord, posting GitHub push alerts to Slack,
 posting a daily weather report to Slack, and posting Calendly bookings
-to Slack.
+to Slack, and alerting Slack when a website check fails.
 
 ## How to import a workflow
 
@@ -37,6 +37,7 @@ to Slack.
 | `workflows/github-push-to-slack.json` | GitHub push webhook → only main branch → format message → Slack notification. | [docs/github-push-to-slack.md](docs/github-push-to-slack.md) |
 | `workflows/daily-weather-to-slack.json` | Daily schedule → Open-Meteo forecast → format message → Slack notification. | [docs/daily-weather-to-slack.md](docs/daily-weather-to-slack.md) |
 | `workflows/calendly-booking-to-slack.json` | Calendly booking webhook → format message → Slack notification. | [docs/calendly-booking-to-slack.md](docs/calendly-booking-to-slack.md) |
+| `workflows/website-uptime-to-slack.json` | Every 15 minutes → HTTP check → Slack alert only when the status is not 200. | [docs/website-uptime-to-slack.md](docs/website-uptime-to-slack.md) |
 
 Each docs page explains the nodes, the setup steps and the most useful
 ways to customise the workflow.
